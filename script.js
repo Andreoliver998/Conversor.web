@@ -1,74 +1,63 @@
-const convertButton = document.querySelector('.convert-button') // seleciona o botão de converter
-const currencySelect = document.querySelector('.currency-select') // seleciona o select de moedas
-function convertCurrency() { // função para converter a moeda
+// Seletores principais
+const convertButton = document.querySelector('.convert-button')   // Botão de conversão
+const currencySelect = document.querySelector('.currency-select')      // Seletor de moeda
 
-    const inputCurrency = document.querySelector('.input-currency').value// valor digitado no input
-    const currencyValueToConvert = document.querySelector('.currency-value-to-convert')// moeda para converter
-    const currencyValueToConverted = document.querySelector('.currency-value')// moeda convertida  
+// Função de conversão
+function convertCurrency() {
+    // Lê o valor digitado e converte para número (aceitando vírgulas)
+    const inputCurrency = parseFloat(        // Substitui pontos por nada e vírgulas por pontos
+        document.querySelector('.input-currency').value.replace(/\./g, "").replace(",", ".") // Converte o valor para número de ponto flutuante, ignorando erros de digitação
+    )
 
-    const dolarToday = 5.53 // valor do dólar hoje
-    const euroToday = 6.20 // valor do euro hoje
+    const currencyValueToConvert = document.querySelector('.currency-value-to-convert') // Elemento que mostra o valor em reais
+    const currencyValueToConverted = document.querySelector('.currency-value') // Elemento que mostra o valor convertido
 
+    const dolarToday = 5.53
+    const euroToday = 6.20
+    let convertedValue = 0 // Variável para armazenar o valor convertido
+    alert("O valor do Dólar hoje é R$ " + dolarToday + "\nO valor do Euro hoje é R$ " + euroToday) 
+    
 
-
-
-    const convertedValue = inputCurrency / dolarToday // converte o valor para dólar
-
-    if (currencySelect.value == "Dolar") {
-        currencyValueToConverted.innerHTML = new Intl.NumberFormat("en-US", {  // converte o valor para dólar
-            style:
-                "currency", currency: "USD"
-        }).format(inputCurrency / dolarToday)
-
-
-
+    // Converte conforme a moeda escolhida
+    if (currencySelect.value === "dolar") { // Converte para Dólar
+        convertedValue = inputCurrency / dolarToday // Formata o valor convertido para moeda americana
+        currencyValueToConverted.innerHTML = new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+        }).format(convertedValue)
     }
 
-
-    if (currencySelect.value == "Euro") { // converte o valor para euro
+    if (currencySelect.value === "euro") {
+        convertedValue = inputCurrency / euroToday
         currencyValueToConverted.innerHTML = new Intl.NumberFormat("de-DE", {
-            style:
-                "currency", currency: "EUR"
-        }).format(inputCurrency / euroToday)
-
+            style: "currency",
+            currency: "EUR"
+        }).format(convertedValue)
     }
 
-
-
-
-
-
-
-
-
-    currencyValueToConvert.innerHTML = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(inputCurrency) // mostra o valor digitado no input em formato de moeda brasileira (R$)
-    alert('O valor convertido com sucesso!') // alerta de sucesso
-
-
-
+    // Mostra o valor original em reais
+    currencyValueToConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    }).format(inputCurrency)
 }
 
-function changeCurrency() {
-    const currencyName = document.getElementById('currency-name') // seleciona o elemento que mostra o nome da moeda
+// Função para trocar o nome e a imagem da moeda
+function changeCurrency() { // Seleciona os elementos do nome e da imagem
+    const currencyName = document.getElementById('currency-name') //
+    const currencyImage = document.querySelector('.arrow-img') // Troca o nome e a imagem conforme a moeda escolhida
 
-    if (currencySelect.value == 'Dolar') {
-
-        currencyName.innerHTML = "Dolar Americano" // muda o nome da moeda para o valor selecionado no select
-
+    if (currencySelect.value === 'dolar') { // Atualiza o nome e a imagem para Dólar
+        currencyName.innerHTML = "Dólar Americano" // Atualiza o nome para Dólar Americano
+        currencyImage.src = "./assets/Dolar.png" // Atualiza a imagem para o ícone do Dólar
     }
 
-
-
-    if (currencySelect.value == 'euro') { // se o valor selecionado no select for Dolar
-
-        currencyName.innerHTML = "Euro" // muda o nome da moeda para o valor selecionado no select
-
+    if (currencySelect.value === 'euro') { // Atualiza o nome e a imagem para Euro
+        currencyName.innerHTML = "Euro"     // Atualiza o nome para Euro
+        currencyImage.src = "./assets/Euro.png" // Atualiza a imagem para o ícone do Euro
     }
-
 }
 
-currencySelect.addEventListener('change', changeCurrency) // adiciona um evento de mudança ao select de moedas
-convertButton.addEventListener('click', convertCurrency) // adiciona um evento de clique ao botão de converter
-
-
-
+// Eventos
+currencySelect.addEventListener('change', changeCurrency)
+convertButton.addEventListener('click', convertCurrency)
